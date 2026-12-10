@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COMITHRIFT - Store & Program Tebar Cinta</title>
+    <title>YOUTHRIFT - Store & Program Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -229,13 +229,13 @@
                     <span aria-hidden="true">•</span>
                     <span>100% Hasil Penjualan Disalurkan untuk Kebutuhan Gizi</span>
                     <span aria-hidden="true">•</span>
-                    <span>Koleksi Preloved COMITHRIFT &amp; Karya Relawan</span>
+                    <span>Koleksi Preloved YOUTHRIFT &amp; Karya Relawan</span>
                     <span aria-hidden="true">•</span>
                     <span>Program Tebar Cinta: Bantuan Balita</span>
                     <span aria-hidden="true">•</span>
                     <span>100% Hasil Penjualan Disalurkan untuk Kebutuhan Gizi</span>
                     <span aria-hidden="true">•</span>
-                    <span>Koleksi Preloved COMITHRIFT &amp; Karya Relawan</span>
+                    <span>Koleksi Preloved YOUTHRIFT &amp; Karya Relawan</span>
                 </div>
             </div>
         </div>
@@ -248,13 +248,13 @@
 
             <!-- Logo -->
             <a href="dasboard.html" class="flex items-center gap-2 sm:gap-2.5 group min-w-0"
-                aria-label="Beranda Toko COMITHRIFT">
+                aria-label="Beranda Toko YOUTHRIFT">
                 <div class="w-9 h-9 sm:w-11 sm:h-11 bg-brandRed text-white neo-border rounded-xl flex items-center justify-center font-black text-xl sm:text-2xl transition-transform group-hover:scale-105 shrink-0"
                     aria-hidden="true">
                     <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl lg:text-3xl tracking-tight uppercase truncate">
-                    COMI<span class="text-brandRed">THRIFT</span>
+                    YOU<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
 
@@ -411,7 +411,7 @@
                         Belanja Bermakna, Berbagi Kasih
                     </h1>
                     <p class="text-xs sm:text-sm font-bold text-slate-600 leading-relaxed">
-                        Setiap pembelian pakaian preloved dan karya relawan dari COMITHRIFT secara langsung mendanai
+                        Setiap pembelian pakaian preloved dan karya relawan dari YOUTHRIFT secara langsung mendanai
                         penyediaan
                         gizi balita serta bantuan rutin bagi anak-anak yang membutuhkan.
                     </p>
@@ -800,7 +800,7 @@
     <!-- FOOTER -->
     <footer
         class="bg-neoBlack text-white neo-border border-x-0 border-b-0 py-6 text-center text-xs font-bold text-slate-400 mt-auto">
-        <p>&copy; 2026 COMITHRIFT. Program Tebar Cinta.</p>
+        <p>&copy; 2026 YOUTHRIFT. Program Tebar Cinta.</p>
     </footer>
 
     <!-- INTERACTION LOGIC & ACCESSIBILITY SCRIPTS -->
@@ -882,7 +882,7 @@
             if (e.key === 'Escape' && isMenuOpen) toggleMenu();
         });
 
-        const API_BASE_URL = (window.COMITHRIFT_CONFIG && window.COMITHRIFT_CONFIG.API_BASE_URL) || "http://localhost:8080/api";
+        const API_BASE_URL = (window.YOUTHRIFT_CONFIG && window.YOUTHRIFT_CONFIG.API_BASE_URL) || "http://localhost:8080/api";
         let liveFeaturedProducts = [];
         let liveAvailableCount = null;
         let liveSoldCount = null;
@@ -1458,8 +1458,8 @@
 
         // SINKRONISASI PEMBATASAN AKSES MENU (RBAC Menu Guard)
         function syncRoleNavigation() {
-            const role = localStorage.getItem('comithrift_role');
-            const token = localStorage.getItem('comithrift_auth_token');
+            const role = localStorage.getItem('youthrift_role');
+            const token = localStorage.getItem('youthrift_auth_token');
             const roleContainer = document.getElementById('role-nav-container');
             const authActionContainer = document.getElementById('auth-action-container');
 
@@ -1523,10 +1523,10 @@
         }
 
         function handleLogout() {
-            localStorage.removeItem('comithrift_auth_token');
-            localStorage.removeItem('comithrift_role');
-            localStorage.removeItem('comithrift_user_name');
-            localStorage.removeItem('comithrift_user_email');
+            localStorage.removeItem('youthrift_auth_token');
+            localStorage.removeItem('youthrift_role');
+            localStorage.removeItem('youthrift_user_name');
+            localStorage.removeItem('youthrift_user_email');
             showToast('Anda telah keluar akun.', 'info');
             setTimeout(() => {
                 window.location.reload();

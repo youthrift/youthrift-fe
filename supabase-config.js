@@ -1,5 +1,5 @@
 /**
- * Konfigurasi Opsional Supabase (Auth & Storage) — COMITHRIFT
+ * Konfigurasi Opsional Supabase (Auth & Storage) — YOUTHRIFT
  *
  * Dual-Mode:
  * - Jika SUPABASE_URL dan SUPABASE_ANON_KEY diisi, form login email/password
@@ -57,7 +57,7 @@
         }
 
         let role = email.toLowerCase().includes('admin') ? 'Admin' : 'Relawan';
-        let nama = role === 'Admin' ? 'Admin COMITHRIFT' : 'Relawan Tebar Cinta';
+        let nama = role === 'Admin' ? 'Admin YOUTHRIFT' : 'Relawan Tebar Cinta';
 
         // Coba ambil peran & nama resmi dari tabel profil_pengguna (jika RLS SELECT mengizinkan)
         if (authJson.user && authJson.user.id) {
@@ -127,14 +127,14 @@
         return `${baseUrl}/storage/v1/object/public/${STORAGE_BUCKET}/${objectPath}`;
     }
 
-    global.COMITHRIFT_CONFIG = {
+    global.YOUTHRIFT_CONFIG = {
         IS_LOCAL,
         API_ROOT,
         API_BASE_URL,
         PRODUCTION_API_URL: cleanProdApiUrl
     };
 
-    global.COMITHRIFT_SUPABASE = {
+    global.YOUTHRIFT_SUPABASE = {
         SUPABASE_URL,
         SUPABASE_ANON_KEY,
         STORAGE_BUCKET,

@@ -1,20 +1,20 @@
 /**
- * COMITHRIFT Native Dialog Utility (<dialog>.showModal())
+ * YOUTHRIFT Native Dialog Utility (<dialog>.showModal())
  * Menggantikan window.alert() dan window.confirm() bawaan browser
  * dengan dialog Neo-Brutalist yang aksesibel sesuai Modern Web Guidance & WCAG AA.
  */
 (function (global) {
     'use strict';
 
-    const STYLE_ID = 'comithrift-sys-dialog-styles';
-    const DIALOG_ID = 'comithrift-sys-dialog';
+    const STYLE_ID = 'youthrift-sys-dialog-styles';
+    const DIALOG_ID = 'youthrift-sys-dialog';
 
     function injectStyles() {
         if (document.getElementById(STYLE_ID)) return;
         const style = document.createElement('style');
         style.id = STYLE_ID;
         style.textContent = `
-            dialog.comithrift-sys-dialog {
+            dialog.youthrift-sys-dialog {
                 border: 3px solid #0F0F11;
                 border-radius: 1.5rem;
                 background: #FFFFFF;
@@ -27,11 +27,11 @@
                 overflow-y: auto;
                 font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
             }
-            dialog.comithrift-sys-dialog:modal {
+            dialog.youthrift-sys-dialog:modal {
                 overscroll-behavior: contain;
                 margin: auto;
             }
-            dialog.comithrift-sys-dialog::backdrop {
+            dialog.youthrift-sys-dialog::backdrop {
                 background: rgba(15, 15, 17, 0.72);
                 backdrop-filter: blur(4px);
                 overflow: hidden;
@@ -151,7 +151,7 @@
         if (!dialog) {
             dialog = document.createElement('dialog');
             dialog.id = DIALOG_ID;
-            dialog.className = 'comithrift-sys-dialog';
+            dialog.className = 'youthrift-sys-dialog';
             dialog.setAttribute('aria-labelledby', 'ct-dlg-title');
             dialog.setAttribute('aria-describedby', 'ct-dlg-message');
             dialog.innerHTML = `
@@ -241,11 +241,11 @@
         });
     }
 
-    global.comithriftConfirm = function (options) {
+    global.youthriftConfirm = function (options) {
         return openDialog(Object.assign({ alertOnly: false }, options || {}));
     };
 
-    global.comithriftAlert = function (options) {
+    global.youthriftAlert = function (options) {
         return openDialog(Object.assign({ alertOnly: true, tone: 'warning' }, options || {})).then(() => undefined);
     };
 })(window);

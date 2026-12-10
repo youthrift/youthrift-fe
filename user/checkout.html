@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout Pesanan — COMITHRIFT & Tebar Cinta</title>
+    <title>Checkout Pesanan — YOUTHRIFT & Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -200,7 +200,7 @@
                     <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl tracking-tight uppercase truncate">
-                    COMI<span class="text-brandRed">THRIFT</span>
+                    YOU<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
             <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
@@ -425,7 +425,7 @@
                         <div class="space-y-1">
                             <p class="font-black text-xs uppercase text-emerald-900 flex items-center gap-1.5">
                                 <i data-lucide="map-pin" class="w-4 h-4 text-accentGreen"></i>
-                                <span>Lokasi Posko Fisik COMITHRIFT</span>
+                                <span>Lokasi Posko Fisik YOUTHRIFT</span>
                             </p>
                             <p class="text-xs font-bold text-slate-700 leading-relaxed">
                                 Gedung TI Lt. 1, Kampus ULBI Bandung (Buka Senin - Sabtu, 09:00 - 16:30 WIB)
@@ -586,7 +586,7 @@
     <!-- FOOTER -->
     <footer
         class="bg-neoBlack text-white neo-border border-x-0 border-b-0 py-6 text-center text-xs font-bold text-slate-400 mt-auto">
-        <p>&copy; 2026 COMITHRIFT. Program Tebar Cinta.</p>
+        <p>&copy; 2026 YOUTHRIFT. Program Tebar Cinta.</p>
     </footer>
 
     <!-- INTERACTION LOGIC & ACCESSIBILITY SCRIPTS -->
@@ -629,7 +629,7 @@
 
 
 // Konfigurasi Integrasi Backend & Midtrans
-        const API_BASE_URL = (window.COMITHRIFT_CONFIG && window.COMITHRIFT_CONFIG.API_BASE_URL) || "http://localhost:8080/api";
+        const API_BASE_URL = (window.YOUTHRIFT_CONFIG && window.YOUTHRIFT_CONFIG.API_BASE_URL) || "http://localhost:8080/api";
         let selectedProducts = [];
         let donationAmount = 0;
         let selectedDeliveryMode = 'kurir';
@@ -826,7 +826,7 @@
                 const poskoDate = document.getElementById('posko-date')?.value || new Date().toISOString().split('T')[0];
                 const poskoTime = document.getElementById('posko-time')?.value || '10:00';
                 metodeSerahTerima = `Ambil di Posko Fisik (Tgl: ${poskoDate}, Jam: ${poskoTime})`;
-                displayAddress = `Posko Utama COMITHRIFT (Gedung TI Lt. 1, ULBI) - Jadwal: ${poskoDate} ${poskoTime}`;
+                displayAddress = `Posko Utama YOUTHRIFT (Gedung TI Lt. 1, ULBI) - Jadwal: ${poskoDate} ${poskoTime}`;
             } else {
                 displayAddress = document.getElementById('buyer-address').value.trim();
                 metodeSerahTerima = `Pengiriman Kurir (${displayAddress})`;
@@ -986,8 +986,8 @@
             if (!isCheckoutDirty || isPaymentCompleted) return;
 
             e.preventDefault();
-            const confirmed = typeof comithriftConfirm === 'function'
-                ? await comithriftConfirm({
+            const confirmed = typeof youthriftConfirm === 'function'
+                ? await youthriftConfirm({
                     badge: 'Checkout Belum Selesai',
                     title: 'Batalkan Pengisian Checkout?',
                     message: 'Data pengiriman yang sudah Anda isi belum diproses. Yakin ingin meninggalkan halaman checkout?',
@@ -1047,8 +1047,8 @@
             if (e.key === 'Escape' && isMenuOpen) toggleMenu();
         });
     </script>
-    <!-- Dialog Sistem Neo-Brutalist COMITHRIFT -->
-    <script src="../comithrift-dialog.js"></script>
+    <!-- Dialog Sistem Neo-Brutalist YOUTHRIFT -->
+    <script src="../youthrift-dialog.js"></script>
 </body>
 
 </html>

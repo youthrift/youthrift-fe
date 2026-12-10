@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Persetujuan Produk Relawan — COMITHRIFT & Tebar Cinta</title>
+    <title>Persetujuan Produk Relawan — YOUTHRIFT & Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,10 +18,10 @@
     <!-- Client-side RBAC Route Guard: Hanya Admin yang diizinkan -->
     <script>
         (function () {
-            const token = localStorage.getItem('comithrift_auth_token');
-            const role = localStorage.getItem('comithrift_role');
+            const token = localStorage.getItem('youthrift_auth_token');
+            const role = localStorage.getItem('youthrift_role');
             if (!token || role !== 'Admin') {
-                sessionStorage.setItem('comithrift_auth_notice', JSON.stringify({
+                sessionStorage.setItem('youthrift_auth_notice', JSON.stringify({
                     title: 'Akses Terbatas',
                     badge: 'Kontrol Akses Admin',
                     message: 'Halaman Persetujuan Produk hanya dapat diakses oleh Administrator.'
@@ -113,11 +113,11 @@
         <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
             <div class="overflow-hidden flex-1 text-xs sm:text-sm font-black tracking-wide uppercase">
                 <div id="marquee-wrapper" class="animate-marquee flex items-center gap-8">
-                    <span>Panel Persetujuan Produk Relawan • COMITHRIFT</span>
+                    <span>Panel Persetujuan Produk Relawan • YOUTHRIFT</span>
                     <span aria-hidden="true">•</span>
                     <span>Kurasi &amp; Verifikasi Sebelum Tayang ke Katalog Publik</span>
                     <span aria-hidden="true">•</span>
-                    <span>Panel Persetujuan Produk Relawan • COMITHRIFT</span>
+                    <span>Panel Persetujuan Produk Relawan • YOUTHRIFT</span>
                 </div>
             </div>
             <button type="button" id="ticker-toggle-btn"
@@ -137,7 +137,7 @@
                     <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl tracking-tight uppercase truncate">
-                    COMI<span class="text-brandRed">THRIFT</span>
+                    YOU<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
 
@@ -272,12 +272,12 @@
     </dialog>
 
     <footer class="bg-neoBlack text-white neo-border border-x-0 border-b-0 py-6 text-center text-xs font-bold text-slate-400">
-        <p>&copy; 2026 COMITHRIFT. Program Tebar Cinta.</p>
+        <p>&copy; 2026 YOUTHRIFT. Program Tebar Cinta.</p>
     </footer>
 
     <script>
         lucide.createIcons();
-        const API_BASE_URL = (window.COMITHRIFT_CONFIG && window.COMITHRIFT_CONFIG.API_BASE_URL) || 'http://localhost:8080/api';
+        const API_BASE_URL = (window.YOUTHRIFT_CONFIG && window.YOUTHRIFT_CONFIG.API_BASE_URL) || 'http://localhost:8080/api';
         let currentFilter = 'menunggu_persetujuan';
         let pendingRejectProduct = null;
 
@@ -314,10 +314,10 @@
         }
 
         function handleLogout() {
-            localStorage.removeItem('comithrift_auth_token');
-            localStorage.removeItem('comithrift_role');
-            localStorage.removeItem('comithrift_user_name');
-            localStorage.removeItem('comithrift_user_email');
+            localStorage.removeItem('youthrift_auth_token');
+            localStorage.removeItem('youthrift_role');
+            localStorage.removeItem('youthrift_user_name');
+            localStorage.removeItem('youthrift_user_email');
             window.location.replace('../login/login.html');
         }
 
@@ -325,7 +325,7 @@
             const sel = document.getElementById('approval-filter-select');
             if (sel && sel.value !== status) {
                 sel.value = status;
-                if (window.COMITHRIFT_SELECT) window.COMITHRIFT_SELECT.refresh(sel);
+                if (window.YOUTHRIFT_SELECT) window.YOUTHRIFT_SELECT.refresh(sel);
             }
         }
 
@@ -425,11 +425,11 @@
         }
 
         async function approveProduct(idProduk, namaProduk) {
-            const ok = typeof comithriftConfirm === 'function'
-                ? await comithriftConfirm({
+            const ok = typeof youthriftConfirm === 'function'
+                ? await youthriftConfirm({
                     badge: 'Persetujuan Produk',
                     title: 'Setujui & Tayangkan?',
-                    message: `Produk "${namaProduk}" akan langsung ditayangkan ke katalog publik COMITHRIFT.`,
+                    message: `Produk "${namaProduk}" akan langsung ditayangkan ke katalog publik YOUTHRIFT.`,
                     confirmLabel: 'Ya, Setujui',
                     cancelLabel: 'Batal',
                     tone: 'primary'
@@ -438,7 +438,7 @@
             if (!ok) return;
 
             try {
-                const token = localStorage.getItem('comithrift_auth_token');
+                const token = localStorage.getItem('youthrift_auth_token');
                 const res = await fetch(`${API_BASE_URL}/admin/produk/${encodeURIComponent(idProduk)}/persetujuan`, {
                     method: 'PATCH',
                     headers: {
@@ -480,7 +480,7 @@
             if (btn) { btn.disabled = true; btn.textContent = 'Memproses...'; }
 
             try {
-                const token = localStorage.getItem('comithrift_auth_token');
+                const token = localStorage.getItem('youthrift_auth_token');
                 const res = await fetch(`${API_BASE_URL}/admin/produk/${encodeURIComponent(idProduk)}/persetujuan`, {
                     method: 'PATCH',
                     headers: {
@@ -525,7 +525,7 @@
 
         loadApprovalProducts('menunggu_persetujuan');
     </script>
-    <script src="../comithrift-select.js"></script>
-    <script src="../comithrift-dialog.js"></script>
+    <script src="../youthrift-select.js"></script>
+    <script src="../youthrift-dialog.js"></script>
 </body>
 </html>

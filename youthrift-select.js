@@ -1,6 +1,6 @@
 /**
- * Custom Neo-Brutalist Select Dropdown — COMITHRIFT
- * Menggantikan tampilan default OS <select> dengan dropdown selaras tema COMITHRIFT
+ * Custom Neo-Brutalist Select Dropdown — YOUTHRIFT
+ * Menggantikan tampilan default OS <select> dengan dropdown selaras tema YOUTHRIFT
  * (tetap menjaga sinkronisasi penuh dengan elemen <select> asli & event 'change').
  */
 (function (global) {
@@ -203,7 +203,7 @@
         enhanceAll();
     }
 
-    global.COMITHRIFT_SELECT = {
+    global.YOUTHRIFT_SELECT = {
         enhance: buildInstance,
         enhanceAll,
         refresh: (el) => {

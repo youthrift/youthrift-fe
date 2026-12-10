@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Produk — COMITHRIFT & Tebar Cinta</title>
+    <title>Katalog Produk — YOUTHRIFT & Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,10 +17,10 @@
     <!-- Client-side RBAC Route Guard: Hanya Relawan atau Admin yang diizinkan -->
     <script>
         (function() {
-            const token = localStorage.getItem('comithrift_auth_token');
-            const role = localStorage.getItem('comithrift_role');
+            const token = localStorage.getItem('youthrift_auth_token');
+            const role = localStorage.getItem('youthrift_role');
             if (!token || (role !== 'Relawan' && role !== 'Admin')) {
-                sessionStorage.setItem('comithrift_auth_notice', JSON.stringify({
+                sessionStorage.setItem('youthrift_auth_notice', JSON.stringify({
                     title: 'Akses Terbatas',
                     badge: 'Kontrol Akses Relawan',
                     message: 'Anda harus masuk sebagai Relawan atau Admin untuk mengakses panel katalog relawan.'
@@ -135,13 +135,13 @@
         <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
             <div id="marquee-wrapper" class="marquee-container overflow-hidden flex-1 min-w-0">
                 <div class="animate-marquee flex items-center gap-8">
-                    <span>Jelajahi Karya dan Produk Donasi COMITHRIFT</span>
+                    <span>Jelajahi Karya dan Produk Donasi YOUTHRIFT</span>
                     <span aria-hidden="true">•</span>
                     <span>100% Hasil Penjualan Didonasikan untuk Kemanusiaan</span>
                     <span aria-hidden="true">•</span>
                     <span>Tebar Cinta Inisiatif Solidaritas</span>
                     <span aria-hidden="true">•</span>
-                    <span>Jelajahi Karya dan Produk Donasi COMITHRIFT</span>
+                    <span>Jelajahi Karya dan Produk Donasi YOUTHRIFT</span>
                     <span aria-hidden="true">•</span>
                     <span>100% Hasil Penjualan Didonasikan untuk Kemanusiaan</span>
                     <span aria-hidden="true">•</span>
@@ -159,7 +159,7 @@
                     <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl tracking-tight uppercase truncate">
-                    COMI<span class="text-brandRed">THRIFT</span>
+                    YOU<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
             
@@ -222,7 +222,7 @@
                 <a href="../user/dasboard.html" class="flex items-center justify-between p-3 bg-surfaceSoft neo-border-sm rounded-xl hover:bg-brandRed hover:text-white transition-colors">
                     <div class="flex items-center gap-3">
                         <i data-lucide="store" class="w-4 h-4"></i>
-                        <span>Toko COMITHRIFT</span>
+                        <span>Toko YOUTHRIFT</span>
                     </div>
                     <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60"></i>
                 </a>
@@ -284,7 +284,7 @@
                 <i data-lucide="loader-2" class="w-6 h-6 text-brandRed animate-spin" aria-hidden="true"></i>
             </div>
             <p class="font-black text-sm uppercase tracking-wider">Memuat Katalog Produk...</p>
-            <p class="text-xs font-bold text-slate-500">Mengambil data terbaru dari server COMITHRIFT.</p>
+            <p class="text-xs font-bold text-slate-500">Mengambil data terbaru dari server YOUTHRIFT.</p>
         </div>
 
         <!-- ERROR STATE -->
@@ -322,7 +322,7 @@
     <!-- FOOTER -->
     <footer class="bg-neoBlack text-white py-6 neo-border border-b-0 border-x-0 mt-16">
         <div class="max-w-7xl mx-auto px-4 text-center text-xs font-bold tracking-wider">
-            &copy; 2026 COMITHRIFT & TEBAR CINTA. HAK CIPTA DILINDUNGI.
+            &copy; 2026 YOUTHRIFT & TEBAR CINTA. HAK CIPTA DILINDUNGI.
         </div>
     </footer>
 
@@ -331,7 +331,7 @@
         // Inisialisasi ikon Lucide
         lucide.createIcons();
 
-        const API_BASE_URL = (window.COMITHRIFT_CONFIG && window.COMITHRIFT_CONFIG.API_BASE_URL) || 'http://localhost:8080/api';
+        const API_BASE_URL = (window.YOUTHRIFT_CONFIG && window.YOUTHRIFT_CONFIG.API_BASE_URL) || 'http://localhost:8080/api';
         const FALLBACK_PRODUCT_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Crect width='600' height='450' fill='%23F3F4F6'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748B' font-family='sans-serif' font-weight='bold' font-size='20'%3EFoto Tidak Tersedia%3C/text%3E%3C/svg%3E";
 
         const toastRegion = document.getElementById('toast-region');
@@ -365,9 +365,9 @@
             const avatarEl = document.getElementById('navbar-avatar');
             const nameEl = document.getElementById('navbar-profile-name');
             try {
-                const raw = localStorage.getItem('comithrift_volunteer_profile');
+                const raw = localStorage.getItem('youthrift_volunteer_profile');
                 const savedProfile = raw ? JSON.parse(raw) : null;
-                const displayName = (savedProfile && savedProfile.fullname) || localStorage.getItem('comithrift_user_name') || 'Profil';
+                const displayName = (savedProfile && savedProfile.fullname) || localStorage.getItem('youthrift_user_name') || 'Profil';
                 if (nameEl) nameEl.textContent = displayName;
                 if (avatarEl) {
                     avatarEl.alt = `Foto Profil ${displayName}`;
@@ -379,10 +379,10 @@
         }
 
         function handleLogout() {
-            localStorage.removeItem('comithrift_auth_token');
-            localStorage.removeItem('comithrift_role');
-            localStorage.removeItem('comithrift_user_name');
-            localStorage.removeItem('comithrift_user_email');
+            localStorage.removeItem('youthrift_auth_token');
+            localStorage.removeItem('youthrift_role');
+            localStorage.removeItem('youthrift_user_name');
+            localStorage.removeItem('youthrift_user_email');
             window.location.replace('../login/login.html');
         }
 
@@ -435,7 +435,7 @@
             const img = document.createElement('img');
             img.referrerPolicy = 'no-referrer';
             img.src = sanitizeImageUrl(product.foto);
-            img.alt = `Foto Produk ${product.nama_produk || 'COMITHRIFT'}`;
+            img.alt = `Foto Produk ${product.nama_produk || 'YOUTHRIFT'}`;
             img.width = 600;
             img.height = 450;
             img.loading = 'lazy';
@@ -574,7 +574,7 @@
 
         // Fungsi Hapus Produk terintegrasi API DELETE /api/admin/produk/:id
         async function deleteProduct(productId, productName) {
-            const confirmed = await comithriftConfirm({
+            const confirmed = await youthriftConfirm({
                 badge: 'Hapus Produk Katalog',
                 title: 'Hapus Produk Ini?',
                 message: `Apakah kamu yakin ingin menghapus produk "${productName}" dari database katalog? Tindakan ini bersifat permanen.`,
@@ -584,7 +584,7 @@
             });
             if (!confirmed) return;
 
-            const token = localStorage.getItem('comithrift_auth_token');
+            const token = localStorage.getItem('youthrift_auth_token');
             if (!token) {
                 showToast('Sesi login tidak ditemukan. Silakan masuk ulang.', 'error');
                 setTimeout(() => window.location.replace('../login/login.html'), 1000);
@@ -663,7 +663,7 @@
             const initialStatusParam = urlParams.get('status') || 'tersedia';
             if (statusFilterSelect) {
                 statusFilterSelect.value = initialStatusParam;
-                if (window.COMITHRIFT_SELECT) window.COMITHRIFT_SELECT.refresh(statusFilterSelect);
+                if (window.YOUTHRIFT_SELECT) window.YOUTHRIFT_SELECT.refresh(statusFilterSelect);
             }
             loadProducts(initialStatusParam);
         });
@@ -701,9 +701,9 @@
             if (e.key === 'Escape' && isMenuOpen) toggleMenu();
         });
     </script>
-    <!-- Dialog & Select Kustom Neo-Brutalist COMITHRIFT -->
-    <script src="../comithrift-select.js"></script>
-    <script src="../comithrift-dialog.js"></script>
+    <!-- Dialog & Select Kustom Neo-Brutalist YOUTHRIFT -->
+    <script src="../youthrift-select.js"></script>
+    <script src="../youthrift-dialog.js"></script>
 </body>
 </html>
 

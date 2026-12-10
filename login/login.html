@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Panel Manajemen - COMITHRIFT & Program Tebar Cinta</title>
+    <title>Login Panel Manajemen - YOUTHRIFT & Program Tebar Cinta</title>
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -140,7 +140,7 @@
                     <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl tracking-tight uppercase truncate">
-                    COMI<span class="text-brandRed">THRIFT</span>
+                    YOU<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
 
@@ -181,7 +181,7 @@
                     <label for="login-email" class="block text-xs font-black uppercase tracking-wider text-neoBlack">
                         Alamat Email <span class="text-brandRed">*</span>
                     </label>
-                    <input type="email" id="login-email" required placeholder="relawan@comithrift.id"
+                    <input type="email" id="login-email" required placeholder="relawan@youthrift.id"
                         class="w-full px-4 py-3 bg-surfaceSoft neo-border rounded-xl text-xs sm:text-sm font-bold text-neoBlack focus:bg-white focus:outline-none transition-all">
                 </div>
 
@@ -244,7 +244,7 @@
 
     <!-- FOOTER -->
     <footer class="bg-neoBlack text-white neo-border border-x-0 border-b-0 py-6 text-center text-xs font-bold text-slate-400">
-        <p>&copy; 2026 COMITHRIFT. Program Tebar Cinta.</p>
+        <p>&copy; 2026 YOUTHRIFT. Program Tebar Cinta.</p>
     </footer>
 
     <!-- INTERACTION LOGIC & ACCESSIBILITY SCRIPTS -->
@@ -253,14 +253,14 @@
         lucide.createIcons();
 
         const toastRegion = document.getElementById('toast-region');
-        const API_BASE_URL = (window.COMITHRIFT_CONFIG && window.COMITHRIFT_CONFIG.API_BASE_URL) || 'http://localhost:8080/api';
+        const API_BASE_URL = (window.YOUTHRIFT_CONFIG && window.YOUTHRIFT_CONFIG.API_BASE_URL) || 'http://localhost:8080/api';
         const API_DEV_TOKENS = `${API_BASE_URL}/dev/tokens`;
         const submitBtn = document.getElementById('submit-login-btn');
         const submitText = document.getElementById('submit-login-text');
 
         // Sembunyikan tombol Quick Login Dev saat bukan di localhost
         const quickLoginSection = document.getElementById('quick-login-section');
-        if (quickLoginSection && window.COMITHRIFT_CONFIG && !window.COMITHRIFT_CONFIG.IS_LOCAL) {
+        if (quickLoginSection && window.YOUTHRIFT_CONFIG && !window.YOUTHRIFT_CONFIG.IS_LOCAL) {
             quickLoginSection.classList.add('hidden');
         }
 
@@ -303,17 +303,17 @@
                 const tokens = json.data;
 
                 if (role === 'Relawan') {
-                    localStorage.setItem('comithrift_auth_token', tokens.token_relawan);
-                    localStorage.setItem('comithrift_role', 'Relawan');
-                    localStorage.setItem('comithrift_user_name', 'Relawan Tebar Cinta');
+                    localStorage.setItem('youthrift_auth_token', tokens.token_relawan);
+                    localStorage.setItem('youthrift_role', 'Relawan');
+                    localStorage.setItem('youthrift_user_name', 'Relawan Tebar Cinta');
                     showToast('Login berhasil sebagai Relawan! Mengalihkan ke katalog relawan...', 'success');
                     setTimeout(() => {
                         window.location.href = '../volunteer/profile.html';
                     }, 800);
                 } else if (role === 'Admin') {
-                    localStorage.setItem('comithrift_auth_token', tokens.token_admin);
-                    localStorage.setItem('comithrift_role', 'Admin');
-                    localStorage.setItem('comithrift_user_name', 'Admin COMITHRIFT');
+                    localStorage.setItem('youthrift_auth_token', tokens.token_admin);
+                    localStorage.setItem('youthrift_role', 'Admin');
+                    localStorage.setItem('youthrift_user_name', 'Admin YOUTHRIFT');
                     showToast('Login berhasil sebagai Admin! Mengalihkan ke dashboard admin...', 'success');
                     setTimeout(() => {
                         window.location.href = '../admin/dasboard-admin.html';
@@ -346,8 +346,8 @@
                 let userEmail = email;
                 let userName = '';
 
-                if (window.COMITHRIFT_SUPABASE && window.COMITHRIFT_SUPABASE.isConfigured()) {
-                    const authResult = await window.COMITHRIFT_SUPABASE.signInWithPassword(email, password);
+                if (window.YOUTHRIFT_SUPABASE && window.YOUTHRIFT_SUPABASE.isConfigured()) {
+                    const authResult = await window.YOUTHRIFT_SUPABASE.signInWithPassword(email, password);
                     token = authResult.access_token;
                     role = authResult.role || (email.includes('admin') ? 'Admin' : 'Relawan');
                     userEmail = authResult.email || email;
@@ -366,11 +366,11 @@
 
                 const redirectUrl = role === 'Admin' ? '../admin/dasboard-admin.html' : '../volunteer/profile.html';
 
-                localStorage.setItem('comithrift_auth_token', token);
-                localStorage.setItem('comithrift_role', role);
-                localStorage.setItem('comithrift_user_email', userEmail);
+                localStorage.setItem('youthrift_auth_token', token);
+                localStorage.setItem('youthrift_role', role);
+                localStorage.setItem('youthrift_user_email', userEmail);
                 if (userName) {
-                    localStorage.setItem('comithrift_user_name', userName);
+                    localStorage.setItem('youthrift_user_name', userName);
                 }
 
                 showToast(`Autentikasi berhasil! Selamat datang, ${role}.`, 'success');
@@ -386,15 +386,15 @@
             }
         }
 
-        // Tampilkan Pop-Up Peringatan Akses Terbatas (RBAC) Bertema COMITHRIFT saat dialihkan
+        // Tampilkan Pop-Up Peringatan Akses Terbatas (RBAC) Bertema YOUTHRIFT saat dialihkan
         document.addEventListener('DOMContentLoaded', () => {
             try {
-                const rawNotice = sessionStorage.getItem('comithrift_auth_notice');
+                const rawNotice = sessionStorage.getItem('youthrift_auth_notice');
                 if (rawNotice) {
-                    sessionStorage.removeItem('comithrift_auth_notice');
+                    sessionStorage.removeItem('youthrift_auth_notice');
                     const notice = JSON.parse(rawNotice);
-                    if (typeof comithriftAlert === 'function') {
-                        comithriftAlert({
+                    if (typeof youthriftAlert === 'function') {
+                        youthriftAlert({
                             badge: notice.badge || 'Kontrol Akses (RBAC)',
                             title: notice.title || 'Akses Terbatas',
                             message: notice.message || 'Silakan masuk dengan akun yang berwenang terlebih dahulu.',
@@ -408,8 +408,8 @@
             }
         });
     </script>
-    <!-- Dialog Sistem Neo-Brutalist COMITHRIFT -->
-    <script src="../comithrift-dialog.js"></script>
+    <!-- Dialog Sistem Neo-Brutalist YOUTHRIFT -->
+    <script src="../youthrift-dialog.js"></script>
 </body>
 </html>
 

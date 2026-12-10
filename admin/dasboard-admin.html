@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin - Kelola Pesanan, Rekap & Donasi | COMITHRIFT & Tebar Cinta</title>
+    <title>Dashboard Admin - Kelola Pesanan, Rekap & Donasi | YOUTHRIFT & Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -22,10 +22,10 @@
     <!-- Client-side RBAC Route Guard: Hanya Admin yang diizinkan -->
     <script>
         (function () {
-            const token = localStorage.getItem('comithrift_auth_token');
-            const role = localStorage.getItem('comithrift_role');
+            const token = localStorage.getItem('youthrift_auth_token');
+            const role = localStorage.getItem('youthrift_role');
             if (!token || role !== 'Admin') {
-                sessionStorage.setItem('comithrift_auth_notice', JSON.stringify({
+                sessionStorage.setItem('youthrift_auth_notice', JSON.stringify({
                     title: 'Akses Terbatas',
                     badge: 'Kontrol Akses Admin',
                     message: 'Halaman Dashboard Admin hanya dapat diakses oleh Administrator. Silakan masuk terlebih dahulu.'
@@ -295,7 +295,7 @@
                     <i data-lucide="shield" class="w-5 h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl tracking-tight uppercase truncate">
-                    COMI<span class="text-brandRed">THRIFT</span>
+                    YOU<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
@@ -384,7 +384,7 @@
                     class="flex items-center justify-between p-3 bg-surfaceSoft neo-border-sm rounded-xl hover:bg-brandRed hover:text-white transition-colors min-h-[44px]">
                     <div class="flex items-center gap-3">
                         <i data-lucide="store" class="w-4 h-4"></i>
-                        <span>Toko COMITHRIFT</span>
+                        <span>Toko YOUTHRIFT</span>
                     </div>
                     <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60"></i>
                 </a>
@@ -887,14 +887,14 @@
     <!-- FOOTER -->
     <footer
         class="bg-neoBlack text-white neo-border border-x-0 border-b-0 py-6 text-center text-xs font-bold text-slate-400 mt-auto">
-        <p>&copy; 2026 COMITHRIFT. Program Tebar Cinta Admin Panel.</p>
+        <p>&copy; 2026 YOUTHRIFT. Program Tebar Cinta Admin Panel.</p>
     </footer>
 
     <!-- INTERACTION LOGIC & REST API INTEGRATION -->
     <script>
         lucide.createIcons();
 
-        const API_BASE_URL = (window.COMITHRIFT_CONFIG && window.COMITHRIFT_CONFIG.API_BASE_URL) || "http://localhost:8080/api";
+        const API_BASE_URL = (window.YOUTHRIFT_CONFIG && window.YOUTHRIFT_CONFIG.API_BASE_URL) || "http://localhost:8080/api";
         const orderTableBody = document.getElementById('order-table-body');
         const toastRegion = document.getElementById('toast-region');
         const orderModal = document.getElementById('order-modal');
@@ -903,7 +903,7 @@
         let saldoDonasiTersedia = 0;
 
         function getAuthToken() {
-            return localStorage.getItem('comithrift_auth_token') || '';
+            return localStorage.getItem('youthrift_auth_token') || '';
         }
 
         function escapeHtml(str) {
@@ -1435,7 +1435,7 @@
                 statusBaru === 'dibatalkan' ? 'DIBATALKAN (produk dilepas kembali tersedia)' : statusBaru;
 
             const isCancel = statusBaru === 'dibatalkan';
-            const confirmed = await comithriftConfirm({
+            const confirmed = await youthriftConfirm({
                 badge: isCancel ? 'Pembatalan Transaksi' : 'Konfirmasi Status',
                 title: isCancel ? `Batalkan ${kodePesanan}?` : `Perbarui Status ${kodePesanan}?`,
                 message: `Apakah Anda yakin ingin mengubah status transaksi ${kodePesanan} menjadi ${labelTujuan}?`,
@@ -1551,7 +1551,7 @@
             const waBtn = document.getElementById('modal-wa-btn');
             waBtn.onclick = () => {
                 const cleanedPhone = String(order.kontak_whatsapp || '').replace(/\D/g, '').replace(/^0/, '62');
-                const text = encodeURIComponent(`Halo Kak ${order.nama_pembeli}, kami dari Admin Program Tebar Cinta COMITHRIFT mengonfirmasi transaksi #${order.kode_pesanan} senilai ${formatRupiah(totalBayar)}.`);
+                const text = encodeURIComponent(`Halo Kak ${order.nama_pembeli}, kami dari Admin Program Tebar Cinta YOUTHRIFT mengonfirmasi transaksi #${order.kode_pesanan} senilai ${formatRupiah(totalBayar)}.`);
                 window.open(`https://wa.me/${cleanedPhone}?text=${text}`, '_blank');
             };
 
@@ -1664,8 +1664,8 @@
 
                 const nominalNum = Number(nominalInput.value);
                 const ketText = ketInput.value.trim();
-                const confirmed = typeof comithriftConfirm === 'function'
-                    ? await comithriftConfirm({
+                const confirmed = typeof youthriftConfirm === 'function'
+                    ? await youthriftConfirm({
                         badge: 'Konfirmasi Penyaluran Donasi',
                         title: 'Catat Penyaluran Dana?',
                         message: `Apakah Anda yakin ingin mencatat penyaluran donasi sebesar ${formatRupiah(nominalNum)} untuk "${ketText}"?`,
@@ -1725,10 +1725,10 @@
         }
 
         function handleLogout() {
-            localStorage.removeItem('comithrift_auth_token');
-            localStorage.removeItem('comithrift_role');
-            localStorage.removeItem('comithrift_user_name');
-            localStorage.removeItem('comithrift_user_email');
+            localStorage.removeItem('youthrift_auth_token');
+            localStorage.removeItem('youthrift_role');
+            localStorage.removeItem('youthrift_user_name');
+            localStorage.removeItem('youthrift_user_email');
             showToast('Mengeluarkan sesi administrator...', 'info');
             setTimeout(() => {
                 window.location.href = '../login/login.html';
@@ -1821,15 +1821,15 @@
 
         // Init on load
         document.addEventListener('DOMContentLoaded', () => {
-            const adminName = localStorage.getItem('comithrift_user_name');
+            const adminName = localStorage.getItem('youthrift_user_name');
             const nameEl = document.getElementById('admin-display-name');
             if (adminName && nameEl) nameEl.textContent = adminName;
             loadAllAdminData();
         });
     </script>
-    <!-- Dialog & Select Kustom Neo-Brutalist COMITHRIFT -->
-    <script src="../comithrift-select.js"></script>
-    <script src="../comithrift-dialog.js"></script>
+    <!-- Dialog & Select Kustom Neo-Brutalist YOUTHRIFT -->
+    <script src="../youthrift-select.js"></script>
+    <script src="../youthrift-dialog.js"></script>
 </body>
 
 </html>

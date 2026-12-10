@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Produk — COMITHRIFT & Tebar Cinta</title>
+    <title>Katalog Produk — YOUTHRIFT & Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -166,7 +166,7 @@
                     <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl tracking-tight uppercase truncate">
-                    COMI<span class="text-brandRed">THRIFT</span>
+                    YOU<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
@@ -383,12 +383,12 @@
     <!-- FOOTER -->
     <footer
         class="bg-neoBlack text-white neo-border border-x-0 border-b-0 py-6 text-center text-xs font-bold text-slate-400 mt-auto">
-        <p>&copy; 2026 COMITHRIFT. Program Tebar Cinta.</p>
+        <p>&copy; 2026 YOUTHRIFT. Program Tebar Cinta.</p>
     </footer>
 
     <!-- INTERACTION LOGIC & ACCESSIBILITY SCRIPTS -->
     <script>
-        const API_BASE_URL = (window.COMITHRIFT_CONFIG && window.COMITHRIFT_CONFIG.API_BASE_URL) || "http://localhost:8080/api";
+        const API_BASE_URL = (window.YOUTHRIFT_CONFIG && window.YOUTHRIFT_CONFIG.API_BASE_URL) || "http://localhost:8080/api";
         let productsData = [];
         let activeCategoryFilter = 'all';
         let activeSizeFilter = 'all';
@@ -409,7 +409,7 @@
                 opt.textContent = cat;
                 selectEl.appendChild(opt);
             });
-            if (window.COMITHRIFT_SELECT) window.COMITHRIFT_SELECT.refresh(selectEl);
+            if (window.YOUTHRIFT_SELECT) window.YOUTHRIFT_SELECT.refresh(selectEl);
         }
 
         function setCategoryFilter(cat) {
@@ -417,7 +417,7 @@
             const selectEl = document.getElementById('category-filter-select');
             if (selectEl && selectEl.value !== cat) {
                 selectEl.value = cat;
-                if (window.COMITHRIFT_SELECT) window.COMITHRIFT_SELECT.refresh(selectEl);
+                if (window.YOUTHRIFT_SELECT) window.YOUTHRIFT_SELECT.refresh(selectEl);
             }
             filterProducts();
         }
@@ -427,7 +427,7 @@
             const selectEl = document.getElementById('size-filter-select');
             if (selectEl && selectEl.value !== size) {
                 selectEl.value = size;
-                if (window.COMITHRIFT_SELECT) window.COMITHRIFT_SELECT.refresh(selectEl);
+                if (window.YOUTHRIFT_SELECT) window.YOUTHRIFT_SELECT.refresh(selectEl);
             }
             filterProducts();
         }
@@ -437,7 +437,7 @@
             const selectEl = document.getElementById('condition-filter-select');
             if (selectEl && selectEl.value !== cond) {
                 selectEl.value = cond;
-                if (window.COMITHRIFT_SELECT) window.COMITHRIFT_SELECT.refresh(selectEl);
+                if (window.YOUTHRIFT_SELECT) window.YOUTHRIFT_SELECT.refresh(selectEl);
             }
             filterProducts();
         }
@@ -727,8 +727,8 @@
 
         // SINKRONISASI PEMBATASAN AKSES MENU (RBAC Menu Guard)
         function syncRoleNavigation() {
-            const role = localStorage.getItem('comithrift_role');
-            const token = localStorage.getItem('comithrift_auth_token');
+            const role = localStorage.getItem('youthrift_role');
+            const token = localStorage.getItem('youthrift_auth_token');
             const roleContainer = document.getElementById('role-nav-container');
             const authActionContainer = document.getElementById('auth-action-container');
 
@@ -792,10 +792,10 @@
         }
 
         function handleLogout() {
-            localStorage.removeItem('comithrift_auth_token');
-            localStorage.removeItem('comithrift_role');
-            localStorage.removeItem('comithrift_user_name');
-            localStorage.removeItem('comithrift_user_email');
+            localStorage.removeItem('youthrift_auth_token');
+            localStorage.removeItem('youthrift_role');
+            localStorage.removeItem('youthrift_user_name');
+            localStorage.removeItem('youthrift_user_email');
             showToast('Anda telah keluar akun.', 'info');
             setTimeout(() => {
                 window.location.reload();
@@ -805,7 +805,7 @@
         syncRoleNavigation();
         lucide.createIcons();
     </script>
-    <script src="../comithrift-select.js"></script>
+    <script src="../youthrift-select.js"></script>
 </body>
 
 </html>

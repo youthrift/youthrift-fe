@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Produk — YOUTHRIFT & Tebar Cinta</title>
+    <title>Katalog Produk — COMITHRIFT & Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -166,7 +166,7 @@
                     <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl tracking-tight uppercase truncate">
-                    YOU<span class="text-brandRed">THRIFT</span>
+                    COMI<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
@@ -303,23 +303,32 @@
 
         <!-- FILTER KATEGORI & UKURAN (F-01, T-01) -->
         <section aria-label="Filter Katalog Produk" class="bg-white neo-card rounded-2xl p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                    <span class="text-[11px] font-black uppercase tracking-wider text-slate-600 block">Filter Kategori</span>
-                    <div id="category-filter-group" role="group" aria-label="Filter berdasarkan kategori" class="flex flex-wrap gap-2">
-                        <button type="button" data-filter-cat="all" onclick="setCategoryFilter('all')" class="cat-filter-btn px-3 py-1.5 bg-brandRed text-white neo-border-sm rounded-lg text-xs font-black uppercase tracking-wide min-h-[36px]" aria-pressed="true">Semua</button>
-                    </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-3">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label for="category-filter-select" class="text-[11px] font-black uppercase tracking-wider text-slate-600 shrink-0">Kategori:</label>
+                    <select id="category-filter-select" data-neo-select onchange="setCategoryFilter(this.value)" aria-label="Filter berdasarkan kategori">
+                        <option value="all" selected>Semua Kategori</option>
+                    </select>
                 </div>
-                <div class="space-y-1.5">
-                    <span class="text-[11px] font-black uppercase tracking-wider text-slate-600 block">Filter Ukuran</span>
-                    <div id="size-filter-group" role="group" aria-label="Filter berdasarkan ukuran" class="flex flex-wrap gap-2">
-                        <button type="button" data-filter-size="all" onclick="setSizeFilter('all')" class="size-filter-btn px-3 py-1.5 bg-brandRed text-white neo-border-sm rounded-lg text-xs font-black uppercase tracking-wide min-h-[36px]" aria-pressed="true">Semua</button>
-                        <button type="button" data-filter-size="S" onclick="setSizeFilter('S')" class="size-filter-btn px-3 py-1.5 bg-surfaceSoft text-neoBlack neo-border-sm rounded-lg text-xs font-black uppercase tracking-wide hover:bg-white min-h-[36px]" aria-pressed="false">S</button>
-                        <button type="button" data-filter-size="M" onclick="setSizeFilter('M')" class="size-filter-btn px-3 py-1.5 bg-surfaceSoft text-neoBlack neo-border-sm rounded-lg text-xs font-black uppercase tracking-wide hover:bg-white min-h-[36px]" aria-pressed="false">M</button>
-                        <button type="button" data-filter-size="L" onclick="setSizeFilter('L')" class="size-filter-btn px-3 py-1.5 bg-surfaceSoft text-neoBlack neo-border-sm rounded-lg text-xs font-black uppercase tracking-wide hover:bg-white min-h-[36px]" aria-pressed="false">L</button>
-                        <button type="button" data-filter-size="XL" onclick="setSizeFilter('XL')" class="size-filter-btn px-3 py-1.5 bg-surfaceSoft text-neoBlack neo-border-sm rounded-lg text-xs font-black uppercase tracking-wide hover:bg-white min-h-[36px]" aria-pressed="false">XL</button>
-                        <button type="button" data-filter-size="All Size" onclick="setSizeFilter('All Size')" class="size-filter-btn px-3 py-1.5 bg-surfaceSoft text-neoBlack neo-border-sm rounded-lg text-xs font-black uppercase tracking-wide hover:bg-white min-h-[36px]" aria-pressed="false">All Size</button>
-                    </div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label for="size-filter-select" class="text-[11px] font-black uppercase tracking-wider text-slate-600 shrink-0">Ukuran:</label>
+                    <select id="size-filter-select" data-neo-select onchange="setSizeFilter(this.value)" aria-label="Filter berdasarkan ukuran">
+                        <option value="all" selected>Semua Ukuran</option>
+                        <option value="S">Ukuran S</option>
+                        <option value="M">Ukuran M</option>
+                        <option value="L">Ukuran L</option>
+                        <option value="XL">Ukuran XL</option>
+                        <option value="All Size">All Size</option>
+                    </select>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <label for="condition-filter-select" class="text-[11px] font-black uppercase tracking-wider text-slate-600 shrink-0">Kondisi:</label>
+                    <select id="condition-filter-select" data-neo-select onchange="setConditionFilter(this.value)" aria-label="Filter berdasarkan kondisi">
+                        <option value="all" selected>Semua Kondisi</option>
+                        <option value="Sangat Baik">Sangat Baik</option>
+                        <option value="Baik">Baik</option>
+                        <option value="Layak Pakai">Layak Pakai</option>
+                    </select>
                 </div>
             </div>
         </section>
@@ -374,60 +383,62 @@
     <!-- FOOTER -->
     <footer
         class="bg-neoBlack text-white neo-border border-x-0 border-b-0 py-6 text-center text-xs font-bold text-slate-400 mt-auto">
-        <p>&copy; 2026 YOUTHRIFT. Program Tebar Cinta.</p>
+        <p>&copy; 2026 COMITHRIFT. Program Tebar Cinta.</p>
     </footer>
 
     <!-- INTERACTION LOGIC & ACCESSIBILITY SCRIPTS -->
     <script>
-        const API_BASE_URL = (window.YOUTHRIFT_CONFIG && window.YOUTHRIFT_CONFIG.API_BASE_URL) || "http://localhost:8080/api";
+        const API_BASE_URL = (window.COMITHRIFT_CONFIG && window.COMITHRIFT_CONFIG.API_BASE_URL) || "http://localhost:8080/api";
         let productsData = [];
         let activeCategoryFilter = 'all';
         let activeSizeFilter = 'all';
+        let activeConditionFilter = 'all';
 
         const productGrid = document.getElementById('product-grid');
         const noResults = document.getElementById('no-results');
         const toastRegion = document.getElementById('toast-region');
 
         function populateCategoryFilters(items) {
-            const group = document.getElementById('category-filter-group');
-            if (!group) return;
+            const selectEl = document.getElementById('category-filter-select');
+            if (!selectEl) return;
             const categories = Array.from(new Set(items.map(p => (p.category || '').trim()).filter(Boolean)));
-            group.innerHTML = `<button type="button" data-filter-cat="all" onclick="setCategoryFilter('all')" class="cat-filter-btn px-3 py-1.5 bg-brandRed text-white neo-border-sm rounded-lg text-xs font-black uppercase tracking-wide min-h-[36px]" aria-pressed="true">Semua</button>`;
+            selectEl.innerHTML = '<option value="all" selected>Semua Kategori</option>';
             categories.forEach(cat => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.dataset.filterCat = cat;
-                btn.className = 'cat-filter-btn px-3 py-1.5 bg-surfaceSoft text-neoBlack neo-border-sm rounded-lg text-xs font-black uppercase tracking-wide hover:bg-white min-h-[36px]';
-                btn.setAttribute('aria-pressed', 'false');
-                btn.textContent = cat;
-                btn.addEventListener('click', () => setCategoryFilter(cat));
-                group.appendChild(btn);
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                selectEl.appendChild(opt);
             });
+            if (window.COMITHRIFT_SELECT) window.COMITHRIFT_SELECT.refresh(selectEl);
         }
 
         function setCategoryFilter(cat) {
             activeCategoryFilter = cat;
-            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
-                const active = btn.dataset.filterCat === cat;
-                btn.classList.toggle('bg-brandRed', active);
-                btn.classList.toggle('text-white', active);
-                btn.classList.toggle('bg-surfaceSoft', !active);
-                btn.classList.toggle('text-neoBlack', !active);
-                btn.setAttribute('aria-pressed', String(active));
-            });
+            const selectEl = document.getElementById('category-filter-select');
+            if (selectEl && selectEl.value !== cat) {
+                selectEl.value = cat;
+                if (window.COMITHRIFT_SELECT) window.COMITHRIFT_SELECT.refresh(selectEl);
+            }
             filterProducts();
         }
 
         function setSizeFilter(size) {
             activeSizeFilter = size;
-            document.querySelectorAll('.size-filter-btn').forEach(btn => {
-                const active = btn.dataset.filterSize === size;
-                btn.classList.toggle('bg-brandRed', active);
-                btn.classList.toggle('text-white', active);
-                btn.classList.toggle('bg-surfaceSoft', !active);
-                btn.classList.toggle('text-neoBlack', !active);
-                btn.setAttribute('aria-pressed', String(active));
-            });
+            const selectEl = document.getElementById('size-filter-select');
+            if (selectEl && selectEl.value !== size) {
+                selectEl.value = size;
+                if (window.COMITHRIFT_SELECT) window.COMITHRIFT_SELECT.refresh(selectEl);
+            }
+            filterProducts();
+        }
+
+        function setConditionFilter(cond) {
+            activeConditionFilter = cond;
+            const selectEl = document.getElementById('condition-filter-select');
+            if (selectEl && selectEl.value !== cond) {
+                selectEl.value = cond;
+                if (window.COMITHRIFT_SELECT) window.COMITHRIFT_SELECT.refresh(selectEl);
+            }
             filterProducts();
         }
 
@@ -574,7 +585,9 @@
                     (p.category || '').toLowerCase() === activeCategoryFilter.toLowerCase();
                 const matchSize = activeSizeFilter === 'all' ||
                     (p.size || '').toLowerCase() === activeSizeFilter.toLowerCase();
-                return matchQuery && matchCat && matchSize;
+                const matchCond = activeConditionFilter === 'all' ||
+                    (p.condition || '').toLowerCase() === activeConditionFilter.toLowerCase();
+                return matchQuery && matchCat && matchSize && matchCond;
             });
             renderProducts(filtered);
         }
@@ -714,8 +727,8 @@
 
         // SINKRONISASI PEMBATASAN AKSES MENU (RBAC Menu Guard)
         function syncRoleNavigation() {
-            const role = localStorage.getItem('youthrift_role');
-            const token = localStorage.getItem('youthrift_auth_token');
+            const role = localStorage.getItem('comithrift_role');
+            const token = localStorage.getItem('comithrift_auth_token');
             const roleContainer = document.getElementById('role-nav-container');
             const authActionContainer = document.getElementById('auth-action-container');
 
@@ -779,10 +792,10 @@
         }
 
         function handleLogout() {
-            localStorage.removeItem('youthrift_auth_token');
-            localStorage.removeItem('youthrift_role');
-            localStorage.removeItem('youthrift_user_name');
-            localStorage.removeItem('youthrift_user_email');
+            localStorage.removeItem('comithrift_auth_token');
+            localStorage.removeItem('comithrift_role');
+            localStorage.removeItem('comithrift_user_name');
+            localStorage.removeItem('comithrift_user_email');
             showToast('Anda telah keluar akun.', 'info');
             setTimeout(() => {
                 window.location.reload();
@@ -792,6 +805,7 @@
         syncRoleNavigation();
         lucide.createIcons();
     </script>
+    <script src="../comithrift-select.js"></script>
 </body>
 
 </html>

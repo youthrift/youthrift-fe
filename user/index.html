@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YOUTHRIFT — Galeri & Program Tebar Cinta</title>
+    <title>COMITHRIFT — Galeri & Program Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -160,7 +160,7 @@
                     <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl lg:text-3xl tracking-tight uppercase truncate">
-                    YOU<span class="text-brandRed">THRIFT</span>
+                    COMI<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
 
@@ -363,7 +363,7 @@
     <!-- FOOTER -->
     <footer
         class="bg-neoBlack text-white neo-border border-x-0 border-b-0 py-6 text-center text-xs font-bold text-slate-400">
-        <p>&copy; 2026 YOUTHRIFT. Program Tebar Cinta.</p>
+        <p>&copy; 2026 COMITHRIFT. Program Tebar Cinta.</p>
     </footer>
 
     <!-- INTERACTION LOGIC & ACCESSIBILITY SCRIPTS -->
@@ -487,8 +487,8 @@
 
         // SINKRONISASI PEMBATASAN AKSES MENU (RBAC Menu Guard)
         function syncRoleNavigation() {
-            const role = localStorage.getItem('youthrift_role');
-            const token = localStorage.getItem('youthrift_auth_token');
+            const role = localStorage.getItem('comithrift_role');
+            const token = localStorage.getItem('comithrift_auth_token');
             const roleContainer = document.getElementById('role-nav-container');
             const authActionContainer = document.getElementById('auth-action-container');
             const navbarLoginBtn = document.getElementById('navbar-login-btn');
@@ -558,10 +558,10 @@
         }
 
         function handleLogout() {
-            localStorage.removeItem('youthrift_auth_token');
-            localStorage.removeItem('youthrift_role');
-            localStorage.removeItem('youthrift_user_name');
-            localStorage.removeItem('youthrift_user_email');
+            localStorage.removeItem('comithrift_auth_token');
+            localStorage.removeItem('comithrift_role');
+            localStorage.removeItem('comithrift_user_name');
+            localStorage.removeItem('comithrift_user_email');
             showToast('Anda telah keluar akun.', 'info');
             setTimeout(() => {
                 window.location.reload();

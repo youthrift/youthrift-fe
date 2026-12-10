@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Profil — YOUTHRIFT & Tebar Cinta</title>
+    <title>Edit Profil — COMITHRIFT & Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -19,10 +19,10 @@
     <!-- Client-side RBAC Route Guard: Hanya Relawan atau Admin yang diizinkan -->
     <script>
         (function() {
-            const token = localStorage.getItem('youthrift_auth_token');
-            const role = localStorage.getItem('youthrift_role');
+            const token = localStorage.getItem('comithrift_auth_token');
+            const role = localStorage.getItem('comithrift_role');
             if (!token || (role !== 'Relawan' && role !== 'Admin')) {
-                sessionStorage.setItem('youthrift_auth_notice', JSON.stringify({
+                sessionStorage.setItem('comithrift_auth_notice', JSON.stringify({
                     title: 'Akses Terbatas',
                     badge: 'Kontrol Akses Relawan',
                     message: 'Anda harus masuk sebagai Relawan atau Admin untuk mengakses halaman edit profil relawan.'
@@ -166,13 +166,13 @@
         <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
             <div id="marquee-wrapper" class="marquee-container overflow-hidden flex-1 min-w-0">
                 <div class="animate-marquee flex items-center gap-8">
-                    <span>Pengaturan Akun Relawan YOUTHRIFT</span>
+                    <span>Pengaturan Akun Relawan COMITHRIFT</span>
                     <span aria-hidden="true">•</span>
                     <span>Kelola Profil dan Informasi Kreator Sosial</span>
                     <span aria-hidden="true">•</span>
                     <span>Tebar Cinta Inisiatif Solidaritas</span>
                     <span aria-hidden="true">•</span>
-                    <span>Pengaturan Akun Relawan YOUTHRIFT</span>
+                    <span>Pengaturan Akun Relawan COMITHRIFT</span>
                     <span aria-hidden="true">•</span>
                     <span>Kelola Profil dan Informasi Kreator Sosial</span>
                     <span aria-hidden="true">•</span>
@@ -190,7 +190,7 @@
                     <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl tracking-tight uppercase truncate">
-                    YOU<span class="text-brandRed">THRIFT</span>
+                    COMI<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
 
@@ -260,7 +260,7 @@
                     class="flex items-center justify-between p-3 bg-surfaceSoft neo-border-sm rounded-xl hover:bg-brandRed hover:text-white transition-colors">
                     <div class="flex items-center gap-3">
                         <i data-lucide="store" class="w-4 h-4"></i>
-                        <span>Toko YOUTHRIFT</span>
+                        <span>Toko COMITHRIFT</span>
                     </div>
                     <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60"></i>
                 </a>
@@ -337,7 +337,7 @@
                             Ganti Foto Profil (Maks. 5MB)
                         </label>
                         <input type="file" id="avatar-file-input" accept="image/png, image/jpeg, image/webp"
-                            class="neo-input w-full px-3 py-2 rounded-xl font-bold text-xs cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-2 file:border-neoBlack file:text-xs file:font-black file:bg-brandRed file:text-white hover:file:bg-brandRedDark file:cursor-pointer"
+                            class="neo-input w-full px-2.5 py-2 rounded-xl font-bold text-[11px] sm:text-xs cursor-pointer file:mr-2 sm:file:mr-3 file:py-1.5 file:px-2.5 sm:file:px-3.5 file:rounded-lg file:border-2 file:border-neoBlack file:text-[11px] sm:file:text-xs file:font-black file:bg-brandRed file:text-white hover:file:bg-brandRedDark file:cursor-pointer"
                             aria-describedby="avatar-format-hint">
                         <input type="hidden" id="p-avatar-url" value="">
                         <p id="avatar-format-hint" class="text-[11px] text-slate-600 font-semibold">Format yang didukung: JPG, PNG, atau WebP. Gambar otomatis dioptimalkan untuk penyimpanan sesi.</p>
@@ -395,7 +395,7 @@
     <!-- FOOTER -->
     <footer class="bg-neoBlack text-white py-6 neo-border border-b-0 border-x-0 mt-12">
         <div class="max-w-7xl mx-auto px-4 text-center text-xs font-bold tracking-wider">
-            &copy; 2026 YOUTHRIFT &amp; TEBAR CINTA. HAK CIPTA DILINDUNGI.
+            &copy; 2026 COMITHRIFT &amp; TEBAR CINTA. HAK CIPTA DILINDUNGI.
         </div>
     </footer>
 
@@ -403,7 +403,7 @@
     <script>
         lucide.createIcons();
 
-        const PROFILE_STORAGE_KEY = 'youthrift_volunteer_profile';
+        const PROFILE_STORAGE_KEY = 'comithrift_volunteer_profile';
         const DEFAULT_AVATAR_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 112'%3E%3Crect width='112' height='112' fill='%23E2E8F0'/%3E%3Ccircle cx='56' cy='42' r='20' fill='%23475569'/%3E%3Cpath d='M20 98c0-19 16-32 36-32s36 13 36 32' fill='%23475569'/%3E%3C/svg%3E";
 
         const form = document.getElementById('edit-profile-page-form');
@@ -416,21 +416,21 @@
         const toastRegion = document.getElementById('toast-region');
 
         function handleLogout() {
-            localStorage.removeItem('youthrift_auth_token');
-            localStorage.removeItem('youthrift_role');
-            localStorage.removeItem('youthrift_user_name');
-            localStorage.removeItem('youthrift_user_email');
+            localStorage.removeItem('comithrift_auth_token');
+            localStorage.removeItem('comithrift_role');
+            localStorage.removeItem('comithrift_user_name');
+            localStorage.removeItem('comithrift_user_email');
             window.location.replace('../login/login.html');
         }
 
         function loadSavedProfile() {
-            const currentRole = localStorage.getItem('youthrift_role') || 'Relawan';
+            const currentRole = localStorage.getItem('comithrift_role') || 'Relawan';
             if (roleBadge) roleBadge.textContent = currentRole;
 
             try {
                 const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
                 const saved = raw ? JSON.parse(raw) : null;
-                const loginName = localStorage.getItem('youthrift_user_name') || '';
+                const loginName = localStorage.getItem('comithrift_user_name') || '';
 
                 fullnameInput.value = (saved && saved.fullname) ? saved.fullname : loginName;
                 bioInput.value = (saved && saved.biography) ? saved.biography : '';
@@ -622,7 +622,7 @@
                     avatar: hiddenAvatarUrl.value || ''
                 };
                 localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileData));
-                localStorage.setItem('youthrift_user_name', profileData.fullname);
+                localStorage.setItem('comithrift_user_name', profileData.fullname);
 
                 showToast('Profil relawan berhasil disimpan!', 'success');
                 setTimeout(() => {

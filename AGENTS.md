@@ -1,10 +1,10 @@
-# AGENTS.md — YOUTHRIFT Frontend (`proyek3`)
+# AGENTS.md — COMITHRIFT Frontend (`proyek3`)
 
 Dibaca otomatis oleh Antigravity di setiap sesi dan task pada workspace `proyek3`.
 
 ## 1. Urutan Baca Sebelum Mulai Task
 - Periksa dan ikuti `AGENTS.md` serta `.agents/rules/*.md` di workspace aktif (jika ada) sebelum menganalisis atau mengubah kode.
-- Jika task melibatkan integrasi API backend, periksa kontrak endpoint dan konvensi di repo `be-youthrift` (misalnya `cmd/api/main.go`, `internal/handlers/`, dan `PROGRESS.md`).
+- Jika task melibatkan integrasi API backend, periksa kontrak endpoint dan konvensi di repo `be-comithrift` (misalnya `cmd/api/main.go`, `internal/handlers/`, dan `PROGRESS.md`).
 
 ## 2. Aturan Git & Usulan Commit (Non-Negotiable)
 - **Antigravity tidak pernah menjalankan `git add`, `git commit`, atau `git push` sendiri.** User yang menjalankan perintah git secara manual dari terminal.

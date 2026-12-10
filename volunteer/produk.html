@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unggah Produk — YOUTHRIFT & Tebar Cinta</title>
+    <title>Unggah Produk — COMITHRIFT & Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,10 +17,10 @@
     <!-- Client-side RBAC Route Guard: Hanya Relawan atau Admin yang diizinkan -->
     <script>
         (function() {
-            const token = localStorage.getItem('youthrift_auth_token');
-            const role = localStorage.getItem('youthrift_role');
+            const token = localStorage.getItem('comithrift_auth_token');
+            const role = localStorage.getItem('comithrift_role');
             if (!token || (role !== 'Relawan' && role !== 'Admin')) {
-                sessionStorage.setItem('youthrift_auth_notice', JSON.stringify({
+                sessionStorage.setItem('comithrift_auth_notice', JSON.stringify({
                     title: 'Akses Terbatas',
                     badge: 'Kontrol Akses Relawan',
                     message: 'Anda harus masuk sebagai Relawan atau Admin untuk mengakses halaman unggah produk.'
@@ -279,7 +279,7 @@
                     <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl tracking-tight uppercase truncate">
-                    YOU<span class="text-brandRed">THRIFT</span>
+                    COMI<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
@@ -334,7 +334,7 @@
                 <a href="../user/dasboard.html" class="flex items-center justify-between p-3 bg-surfaceSoft neo-border-sm rounded-xl hover:bg-brandRed hover:text-white transition-colors">
                     <div class="flex items-center gap-3">
                         <i data-lucide="store" class="w-4 h-4"></i>
-                        <span>Toko YOUTHRIFT</span>
+                        <span>Toko COMITHRIFT</span>
                     </div>
                     <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-60"></i>
                 </a>
@@ -571,7 +571,7 @@
                             type="file" 
                             id="p-image-file" 
                             accept="image/png, image/jpeg, image/webp" 
-                            class="neo-input w-full px-3 py-2 rounded-xl font-bold text-xs cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-2 file:border-neoBlack file:text-xs file:font-black file:bg-brandRed file:text-white hover:file:bg-brandRedDark file:cursor-pointer bg-white"
+                            class="neo-input w-full px-2.5 py-2 rounded-xl font-bold text-[11px] sm:text-xs cursor-pointer file:mr-2 sm:file:mr-3 file:py-1.5 file:px-2.5 sm:file:px-3.5 file:rounded-lg file:border-2 file:border-neoBlack file:text-[11px] sm:file:text-xs file:font-black file:bg-brandRed file:text-white hover:file:bg-brandRedDark file:cursor-pointer bg-white"
                             aria-describedby="p-image-hint"
                         >
                         <input 
@@ -698,7 +698,7 @@
     <!-- FOOTER -->
     <footer class="bg-neoBlack text-white py-6 neo-border border-b-0 border-x-0 mt-12">
         <div class="max-w-7xl mx-auto px-4 text-center text-xs font-bold tracking-wider">
-            &copy; 2026 YOUTHRIFT & TEBAR CINTA. HAK CIPTA DILINDUNGI.
+            &copy; 2026 COMITHRIFT & TEBAR CINTA. HAK CIPTA DILINDUNGI.
         </div>
     </footer>
 
@@ -733,10 +733,10 @@
         };
 
         function handleLogout() {
-            localStorage.removeItem('youthrift_auth_token');
-            localStorage.removeItem('youthrift_role');
-            localStorage.removeItem('youthrift_user_name');
-            localStorage.removeItem('youthrift_user_email');
+            localStorage.removeItem('comithrift_auth_token');
+            localStorage.removeItem('comithrift_role');
+            localStorage.removeItem('comithrift_user_name');
+            localStorage.removeItem('comithrift_user_email');
             window.location.replace('../login/login.html');
         }
 
@@ -1208,7 +1208,7 @@
                 return;
             }
 
-            const token = localStorage.getItem('youthrift_auth_token');
+            const token = localStorage.getItem('comithrift_auth_token');
             if (!token) {
                 showToast('Sesi login tidak ditemukan. Silakan masuk ulang.', 'error');
                 setTimeout(() => handleLogout(), 1000);
@@ -1226,10 +1226,10 @@
 
             try {
                 let finalFotoUrl = fotoUrl;
-                if (selectedImageFile && window.YOUTHRIFT_SUPABASE && window.YOUTHRIFT_SUPABASE.isConfigured()) {
+                if (selectedImageFile && window.COMITHRIFT_SUPABASE && window.COMITHRIFT_SUPABASE.isConfigured()) {
                     try {
                         setImageStatus('Mengunggah foto ke Supabase Storage...', 'info');
-                        finalFotoUrl = await window.YOUTHRIFT_SUPABASE.uploadProductImage(selectedImageFile, token);
+                        finalFotoUrl = await window.COMITHRIFT_SUPABASE.uploadProductImage(selectedImageFile, token);
                         setImageStatus('Foto berhasil diunggah ke Supabase Storage.', 'success');
                     } catch (uploadErr) {
                         console.warn('Upload ke Supabase Storage gagal, memakai fallback lokal:', uploadErr);
@@ -1237,6 +1237,7 @@
                     }
                 }
 
+                const currentRole = localStorage.getItem('comithrift_role');
                 const payload = {
                     nama_produk: nameInput.value.trim(),
                     harga: parseInt(priceInput.value, 10),
@@ -1245,10 +1246,10 @@
                     kondisi: document.getElementById('p-condition').value,
                     kategori: document.getElementById('p-category').value,
                     foto: finalFotoUrl,
-                    status: 'tersedia'
+                    status: currentRole === 'Relawan' ? 'menunggu_persetujuan' : 'tersedia'
                 };
 
-                const apiBase = (window.YOUTHRIFT_CONFIG && window.YOUTHRIFT_CONFIG.API_BASE_URL) || 'http://localhost:8080/api';
+                const apiBase = (window.COMITHRIFT_CONFIG && window.COMITHRIFT_CONFIG.API_BASE_URL) || 'http://localhost:8080/api';
                 const res = await fetch(`${apiBase}/admin/produk`, {
                     method: 'POST',
                     headers: {
@@ -1264,7 +1265,14 @@
                     isSubmittingSuccess = true;
                     isFormDirty = false;
                     clearDraft();
-                    showToast(`Sukses! "${payload.nama_produk}" berhasil ditambahkan ke database!`, 'success');
+                    const createdStatus = (data && data.data && data.data.status) || '';
+                    const isPendingApproval = createdStatus === 'menunggu_persetujuan';
+                    showToast(
+                        isPendingApproval
+                            ? `Sukses! "${payload.nama_produk}" dikirim dan menunggu persetujuan Admin.`
+                            : `Sukses! "${payload.nama_produk}" berhasil ditambahkan ke database!`,
+                        'success'
+                    );
                     form.reset();
                     selectedImageFile = null;
                     setCategoryValue('Kaos');
@@ -1275,8 +1283,8 @@
                     previewImg.src = DEFAULT_PREVIEW_SVG;
                     updatePreview();
                     setTimeout(() => {
-                        window.location.href = 'profile.html';
-                    }, 1000);
+                        window.location.href = isPendingApproval ? 'profile.html?status=menunggu_persetujuan' : 'profile.html';
+                    }, 1100);
                 } else if (res.status === 401) {
                     showToast('Autentikasi gagal (401 Unauthorized). Silakan login ulang.', 'error');
                     setTimeout(() => handleLogout(), 1200);
@@ -1301,7 +1309,7 @@
         });
 
         // Unsaved Changes Guard + Auto-Save Draft & Offline Recovery
-        const DRAFT_KEY = 'youthrift_draft_produk_new';
+        const DRAFT_KEY = 'comithrift_draft_produk_new';
         let isFormDirty = false;
         let isSubmittingSuccess = false;
         let draftTimer = null;
@@ -1429,8 +1437,8 @@
 
             e.preventDefault();
             saveDraft();
-            const confirmed = typeof youthriftConfirm === 'function'
-                ? await youthriftConfirm({
+            const confirmed = typeof comithriftConfirm === 'function'
+                ? await comithriftConfirm({
                     badge: 'Perubahan Belum Disimpan',
                     title: 'Tinggalkan Halaman Ini?',
                     message: 'Anda memiliki isian produk yang belum dipublikasikan. Jika keluar sekarang, data tidak akan terkirim ke katalog.',
@@ -1487,8 +1495,8 @@
             if (e.key === 'Escape' && isMenuOpen) toggleMenu();
         });
     </script>
-    <!-- Dialog Sistem Neo-Brutalist YOUTHRIFT -->
-    <script src="../youthrift-dialog.js"></script>
+    <!-- Dialog Sistem Neo-Brutalist COMITHRIFT -->
+    <script src="../comithrift-dialog.js"></script>
 </body>
 </html>
 

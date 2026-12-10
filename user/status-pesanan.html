@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Status Pesanan & Donasi - YOUTHRIFT & Tebar Cinta</title>
+    <title>Status Pesanan & Donasi - COMITHRIFT & Tebar Cinta</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -163,7 +163,7 @@
                     <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
                 </div>
                 <span class="font-black text-lg sm:text-2xl tracking-tight uppercase truncate">
-                    YOU<span class="text-brandRed">THRIFT</span>
+                    COMI<span class="text-brandRed">THRIFT</span>
                 </span>
             </a>
             <div class="flex items-center gap-2 sm:gap-3">
@@ -372,7 +372,7 @@
     <!-- FOOTER -->
     <footer
         class="bg-neoBlack text-white neo-border border-x-0 border-b-0 py-6 text-center text-xs font-bold text-slate-400 mt-auto">
-        <p>&copy; 2026 YOUTHRIFT. Program Tebar Cinta.</p>
+        <p>&copy; 2026 COMITHRIFT. Program Tebar Cinta.</p>
     </footer>
 
     <!-- INTERACTION LOGIC & ACCESSIBILITY SCRIPTS -->
@@ -568,7 +568,7 @@
                                 </div>
                                 <div class="flex-1">
                                     <p class="font-black text-xs text-neoBlack">Pembayaran Donasi Diterima</p>
-                                    <p class="text-[10px] font-bold text-slate-500">Otomatis diverifikasi oleh sistem YOUTHRIFT</p>
+                                    <p class="text-[10px] font-bold text-slate-500">Otomatis diverifikasi oleh sistem COMITHRIFT</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3">
@@ -734,7 +734,7 @@
         // Batalkan tagihan pending dan belanja ulang
         async function cancelAndReorder() {
             const isDirectDonation = currentOrder && (!currentOrder.items || currentOrder.items.length === 0) && (Number(currentOrder.total_belanja) === 0 || !currentOrder.total_belanja);
-            const confirmed = await youthriftConfirm({
+            const confirmed = await comithriftConfirm({
                 badge: isDirectDonation ? 'Pembatalan Donasi' : 'Pembatalan Tagihan',
                 title: isDirectDonation ? 'Batalkan Tagihan Donasi?' : 'Batalkan Tagihan Pesanan?',
                 message: isDirectDonation
@@ -820,8 +820,8 @@
             if (e.key === 'Escape' && isMenuOpen) toggleMenu();
         });
     </script>
-    <!-- Dialog Sistem Neo-Brutalist YOUTHRIFT -->
-    <script src="../youthrift-dialog.js"></script>
+    <!-- Dialog Sistem Neo-Brutalist COMITHRIFT -->
+    <script src="../comithrift-dialog.js"></script>
 </body>
 
 </html>
